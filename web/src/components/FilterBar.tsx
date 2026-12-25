@@ -23,6 +23,7 @@ type ViewMode = "grid" | "list";
 interface Props {
   sort: SortKey;
   view: ViewMode;
+  query: string;
   performer: string;
   group: string;
   solo: boolean;
@@ -31,6 +32,7 @@ interface Props {
   total: number;
   onSortChange: (s: SortKey) => void;
   onViewChange: (v: ViewMode) => void;
+  onQueryChange: (q: string) => void;
   onPerformerChange: (p: string) => void;
   onGroupChange: (g: string) => void;
   onSoloChange: (s: boolean) => void;
@@ -38,15 +40,24 @@ interface Props {
 
 export function FilterBar({
   sort, view,
-  performer, group, solo,
+  query, performer, group, solo,
   allPerformers, allGroups, total,
   onSortChange, onViewChange,
-  onPerformerChange, onGroupChange, onSoloChange,
+  onQueryChange, onPerformerChange, onGroupChange, onSoloChange,
 }: Props) {
-  const hasFilter = performer || group || solo;
+  const hasFilter = query || performer || group || solo;
 
   return (
     <div className="filter-bar">
+      {/* テキスト検索 */}
+      <input
+        type="search"
+        className="filter-search"
+        placeholder="曲名・ライバー名で検索…"
+        value={query}
+        onChange={(e) => onQueryChange(e.target.value)}
+      />
+
       {/* ライバー */}
       <select
         className="filter-select"
@@ -98,7 +109,7 @@ export function FilterBar({
       {hasFilter && (
         <button
           className="filter-reset"
-          onClick={() => { onPerformerChange(""); onGroupChange(""); onSoloChange(false); }}
+          onClick={() => { onQueryChange(""); onPerformerChange(""); onGroupChange(""); onSoloChange(false); }}
         >
           リセット
         </button>

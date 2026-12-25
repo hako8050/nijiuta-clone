@@ -11,6 +11,28 @@
   z-index: 10;
 }
 
+.filter-search {
+  flex: 1 1 200px;
+  min-width: 160px;
+  max-width: 320px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-mid);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.filter-search:focus {
+  border-color: var(--accent);
+}
+
+.filter-search::placeholder {
+  color: var(--text-muted);
+}
+
 .filter-check {
   display: flex;
   align-items: center;

@@ -32,6 +32,7 @@ export function NewPage() {
 
   const [sort, setSort]   = useState<SortKey>("published_at");
   const [view, setView]   = useState<ViewMode>("list");
+  const [query, setQuery] = useState<string>("");
   const [performer, setPerformerState] = useState<string>(searchParams.get("performer") ?? "");
   const [group, setGroup] = useState<string>("");
   const [solo, setSolo]   = useState<boolean>(false);
@@ -51,13 +52,19 @@ export function NewPage() {
   );
 
   const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
     return videos.filter((v) => {
+      if (q) {
+        const inTitle     = v.title.toLowerCase().includes(q);
+        const inPerformer = v.performers.some((p) => p.toLowerCase().includes(q));
+        if (!inTitle && !inPerformer) return false;
+      }
       if (performer && !v.performers.includes(performer)) return false;
       if (group && v.group_name !== group) return false;
       if (solo && !v.is_solo) return false;
       return true;
     });
-  }, [videos, performer, group, solo]);
+  }, [videos, query, performer, group, solo]);
 
   const sorted = useMemo(() => sortVideos(filtered, sort), [filtered, sort]);
 
@@ -69,6 +76,7 @@ export function NewPage() {
       <FilterBar
         sort={sort}         onSortChange={setSort}
         view={view}         onViewChange={setView}
+        query={query}       onQueryChange={setQuery}
         performer={performer} onPerformerChange={setPerformer}
         group={group}       onGroupChange={setGroup}
         solo={solo}         onSoloChange={setSolo}
