@@ -115,7 +115,7 @@ def load_corrections() -> dict[str, str]:
 def load_state() -> dict:
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-    return {"last_run": None, "known_video_ids": []}
+    return {"last_run": None, "known_video_ids": [], "view_counts": {}}
 
 
 def save_state(state: dict) -> None:
@@ -278,7 +278,7 @@ def fetch_video_details(youtube, video_ids: list[str]) -> dict[str, dict]:
         batch = video_ids[i : i + 50]
         try:
             resp = youtube.videos().list(
-                part="snippet,contentDetails,liveStreamingDetails",
+                part="snippet,contentDetails,liveStreamingDetails,statistics",
                 id=",".join(batch),
                 maxResults=50,
             ).execute()
@@ -287,10 +287,11 @@ def fetch_video_details(youtube, video_ids: list[str]) -> dict[str, dict]:
             continue
 
         for item in resp.get("items", []):
-            vid  = item["id"]
-            sn   = item.get("snippet", {})
-            live = item.get("liveStreamingDetails", {})
-            cd   = item.get("contentDetails", {})
+            vid   = item["id"]
+            sn    = item.get("snippet", {})
+            live  = item.get("liveStreamingDetails", {})
+            cd    = item.get("contentDetails", {})
+            stats = item.get("statistics", {})
             thumbs = sn.get("thumbnails", {})
             thumb_url = (
                 thumbs.get("maxres", {}).get("url")
@@ -299,11 +300,12 @@ def fetch_video_details(youtube, video_ids: list[str]) -> dict[str, dict]:
                 or f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"
             )
             details[vid] = {
-                "description":           sn.get("description", ""),
+                "description":            sn.get("description", ""),
                 "live_broadcast_content": sn.get("liveBroadcastContent", "none"),
-                "scheduled_at":          live.get("scheduledStartTime"),
-                "duration":              cd.get("duration", ""),
-                "thumbnail_url":         thumb_url,
+                "scheduled_at":           live.get("scheduledStartTime"),
+                "duration":               cd.get("duration", ""),
+                "thumbnail_url":          thumb_url,
+                "view_count":             int(stats.get("viewCount", 0) or 0),
             }
         time.sleep(0.1)
 
@@ -348,10 +350,12 @@ def main() -> None:
     targets = [l for l in livers if not target_channels or l["channel_id"] in target_channels]
     print(f"対象ライバー: {len(targets)} 人\n")
 
-    all_videos:  list[dict] = []
-    maybe_lines: list[str]  = []
-    known_ids:   set[str]   = set(state.get("known_video_ids", []))
-    total_quota  = 0
+    all_videos:   list[dict]      = []
+    maybe_lines:  list[str]       = []
+    known_ids:    set[str]        = set(state.get("known_video_ids", []))
+    prev_counts:  dict[str, int]  = state.get("view_counts", {})
+    new_counts:   dict[str, int]  = {}
+    total_quota   = 0
 
     for liver in targets:
         channel_id  = liver["channel_id"]
@@ -414,23 +418,31 @@ def main() -> None:
             is_solo    = len(performers) == 1
             group_name = get_group_name(performers, name_to_liver)
 
-            status_val = "scheduled" if (live_content == "upcoming" and scheduled_at) else "published"
+            status_val  = "scheduled" if (live_content == "upcoming" and scheduled_at) else "published"
+            view_count  = detail.get("view_count", 0)
+            prev_count  = prev_counts.get(vid)
+            view_diff   = (view_count - prev_count) if prev_count is not None else None
+
+            # 今回の再生数を記録（次回 diff 計算用）
+            new_counts[vid] = view_count
 
             all_videos.append({
-                "video_id":     vid,
-                "title":        title,
-                "url":          f"https://www.youtube.com/watch?v={vid}",
-                "thumbnail_url": detail.get("thumbnail_url",
-                                            f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"),
-                "channel_id":   channel_id,
-                "channel_name": item.get("channel_name", liver_name),
-                "_graduated":   is_graduated,  # 出力時に除去
-                "performers":   performers,
-                "is_solo":      is_solo,
-                "group_name":   group_name,
-                "published_at": item["published_at"],
-                "scheduled_at": scheduled_at,
-                "status":       status_val,
+                "video_id":       vid,
+                "title":          title,
+                "url":            f"https://www.youtube.com/watch?v={vid}",
+                "thumbnail_url":  detail.get("thumbnail_url",
+                                             f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"),
+                "channel_id":     channel_id,
+                "channel_name":   item.get("channel_name", liver_name),
+                "_graduated":     is_graduated,  # 出力時に除去
+                "performers":     performers,
+                "is_solo":        is_solo,
+                "group_name":     group_name,
+                "published_at":   item["published_at"],
+                "scheduled_at":   scheduled_at,
+                "status":         status_val,
+                "view_count":     view_count,
+                "view_count_diff": view_diff,
             })
             known_ids.add(vid)
             confirmed += 1
@@ -457,8 +469,10 @@ def main() -> None:
         print(f"判定漏れ候補: {MISSED_FILE}  ({len(maybe_lines)} 件)")
 
     # ── 状態更新 ─────────────────────────────────────────────
-    state["last_run"]         = now
-    state["known_video_ids"]  = sorted(known_ids)
+    state["last_run"]        = now
+    state["known_video_ids"] = sorted(known_ids)
+    # 既存の再生数記録に今回分をマージ（取得しなかった動画の数値を維持）
+    state["view_counts"]     = {**prev_counts, **new_counts}
     save_state(state)
 
     print(f"\n完了！（消費クォータ目安: {total_quota} ユニット）")

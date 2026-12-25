@@ -11,6 +11,8 @@ export interface Video {
   published_at: string;
   scheduled_at: string | null;
   status: "published" | "scheduled";
+  view_count?: number;
+  view_count_diff?: number | null;
 }
 
 export interface VideosData {

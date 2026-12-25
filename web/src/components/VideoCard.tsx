@@ -1,4 +1,5 @@
 import type { Video } from "../types";
+import { formatViews, formatDiff } from "../utils";
 import "./VideoCard.css";
 
 function formatDate(iso: string): string {
@@ -40,6 +41,16 @@ export function VideoCard({ video }: Props) {
             )}
           </p>
           <p className="card-date">{dateStr}</p>
+          {video.view_count != null && video.view_count > 0 && (
+            <p className="card-views">
+              {formatViews(video.view_count)} 回視聴
+              {video.view_count_diff != null && video.view_count_diff !== 0 && (
+                <span className={`card-views-diff ${video.view_count_diff > 0 ? "up" : "down"}`}>
+                  {" "}{formatDiff(video.view_count_diff)}
+                </span>
+              )}
+            </p>
+          )}
         </div>
       </a>
     </article>

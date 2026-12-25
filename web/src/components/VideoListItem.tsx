@@ -1,4 +1,5 @@
 import type { Video } from "../types";
+import { formatViews, formatDiff } from "../utils";
 import "./VideoListItem.css";
 
 const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN",
@@ -51,6 +52,16 @@ export function VideoListItem({ video }: Props) {
               </span>
             )}
           </div>
+          {video.view_count != null && video.view_count > 0 && (
+            <div className="list-views">
+              <span className="list-views-count">{formatViews(video.view_count)} 回視聴</span>
+              {video.view_count_diff != null && video.view_count_diff !== 0 && (
+                <span className={`list-views-diff ${video.view_count_diff > 0 ? "up" : "down"}`}>
+                  {formatDiff(video.view_count_diff)}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* 外部リンクアイコン */}

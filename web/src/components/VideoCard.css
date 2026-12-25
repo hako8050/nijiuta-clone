@@ -91,3 +91,12 @@
   font-size: 11px;
   color: var(--text-muted);
 }
+
+.card-views {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: #444;
+}
+
+.card-views-diff.up   { color: #22c55e; font-weight: 600; }
+.card-views-diff.down { color: #ef4444; font-weight: 600; }
