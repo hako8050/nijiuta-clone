@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Video, VideosData } from "./types";
 import { VideoCard } from "./components/VideoCard";
+import { VideoListItem } from "./components/VideoListItem";
 import { FilterBar } from "./components/FilterBar";
 import "./App.css";
 
 export type SortKey = "newest" | "oldest" | "title";
+export type ViewMode = "grid" | "list";
 
 export interface Filters {
   query: string;
@@ -21,6 +23,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [sort, setSort] = useState<SortKey>("newest");
+  const [view, setView] = useState<ViewMode>("grid");
   const [filters, setFilters] = useState<Filters>({
     query: "",
     performer: "",
@@ -45,24 +48,20 @@ export default function App() {
       });
   }, []);
 
-  // 全ライバー一覧（フィルタ用）
   const allPerformers = useMemo(() => {
     const set = new Set<string>();
     for (const v of videos) v.performers.forEach((p) => set.add(p));
     return Array.from(set).sort();
   }, [videos]);
 
-  // 全グループ一覧
   const allGroups = useMemo(() => {
     const set = new Set<string>();
     for (const v of videos) if (v.group_name) set.add(v.group_name);
     return Array.from(set).sort();
   }, [videos]);
 
-  // フィルタ適用
   const filtered = useMemo(() => {
     let result = videos;
-
     if (filters.query) {
       const q = filters.query.toLowerCase();
       result = result.filter((v) => v.title.toLowerCase().includes(q));
@@ -78,11 +77,9 @@ export default function App() {
     if (filters.group) {
       result = result.filter((v) => v.group_name === filters.group);
     }
-
     return result;
   }, [videos, filters]);
 
-  // ソート適用
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
       if (sort === "newest") return b.published_at.localeCompare(a.published_at);
@@ -94,18 +91,24 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>にじうた</h1>
-        <p className="app-subtitle">にじさんじ 歌ってみた まとめ（非公式ファンサイト）</p>
+        <div className="header-inner">
+          <div>
+            <h1>にじうた</h1>
+            <p className="app-subtitle">にじさんじ 歌ってみた まとめ（非公式ファンサイト）</p>
+          </div>
+        </div>
       </header>
 
       <main className="app-main">
         <FilterBar
           filters={filters}
           sort={sort}
+          view={view}
           allPerformers={allPerformers}
           allGroups={allGroups}
           onFiltersChange={setFilters}
           onSortChange={setSort}
+          onViewChange={setView}
         />
 
         {loading && <p className="status">読み込み中...</p>}
@@ -122,11 +125,20 @@ export default function App() {
             <p className="result-count">
               {sorted.length} 件 / 全 {videos.length} 件
             </p>
-            <div className="video-grid">
-              {sorted.map((v) => (
-                <VideoCard key={v.video_id} video={v} />
-              ))}
-            </div>
+
+            {view === "grid" ? (
+              <div className="video-grid">
+                {sorted.map((v) => (
+                  <VideoCard key={v.video_id} video={v} />
+                ))}
+              </div>
+            ) : (
+              <div className="video-list">
+                {sorted.map((v) => (
+                  <VideoListItem key={v.video_id} video={v} />
+                ))}
+              </div>
+            )}
           </>
         )}
       </main>

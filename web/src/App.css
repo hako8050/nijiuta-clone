@@ -1,20 +1,15 @@
 :root {
-  --bg: #0f0f0f;
-  --card-bg: #1a1a1a;
-  --border: #2a2a2a;
-  --text: #e8e8e8;
-  --text-muted: #888;
-  --accent: #7c3aed;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f5f5;
-    --card-bg: #ffffff;
-    --border: #ddd;
-    --text: #111;
-    --text-muted: #666;
-  }
+  --bg:        #000000;
+  --bg-sub:    #0a0a0a;
+  --card-bg:   #111111;
+  --card-hover:#161616;
+  --border:    #1f1f1f;
+  --border-mid:#2a2a2a;
+  --text:      #efefef;
+  --text-muted:#666666;
+  --accent:    #9333ea;
+  --accent-dim:#3b1361;
+  --scheduled: #dc2626;
 }
 
 *,
@@ -42,20 +37,36 @@ body {
 
 /* ── Header ── */
 .app-header {
-  padding: 20px 24px 16px;
+  padding: 0 24px;
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
 }
 
 .app-header h1 {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #c084fc, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .app-subtitle {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 /* ── Main ── */
@@ -69,37 +80,48 @@ body {
 
 .status {
   text-align: center;
-  padding: 48px 0;
+  padding: 64px 0;
   color: var(--text-muted);
 }
 
 .status.error {
-  color: #e53e3e;
+  color: #ef4444;
 }
 
 .result-count {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
 }
 
-/* ── Grid ── */
+/* ── Grid view ── */
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+/* ── List view ── */
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 /* ── Footer ── */
 .app-footer {
   padding: 20px 24px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   text-align: center;
-  line-height: 1.8;
+  line-height: 2;
 }
 
 .data-updated {
-  margin-top: 4px;
+  margin-top: 2px;
 }

@@ -1,42 +1,96 @@
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .filter-search {
-  flex: 1 1 200px;
-  min-width: 160px;
+  flex: 1 1 180px;
+  min-width: 140px;
   padding: 7px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-mid);
   border-radius: 6px;
   background: var(--card-bg);
-  color: inherit;
-  font-size: 14px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.filter-search:focus {
+  border-color: var(--accent);
 }
 
 .filter-select {
   padding: 7px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-mid);
   border-radius: 6px;
   background: var(--card-bg);
-  color: inherit;
-  font-size: 13px;
+  color: var(--text);
+  font-size: 12px;
   cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
 }
 
 .filter-reset {
-  padding: 7px 14px;
-  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border: 1px solid var(--border-mid);
   border-radius: 6px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
-  transition: background 0.1s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .filter-reset:hover {
-  background: var(--border);
+  background: var(--border-mid);
+  color: var(--text);
+}
+
+/* スペーサー: 右側にビュー切り替えを寄せる */
+.filter-spacer {
+  flex: 1;
+}
+
+/* ── ビュー切り替え ── */
+.view-toggle {
+  display: flex;
+  border: 1px solid var(--border-mid);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  background: var(--card-bg);
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.view-btn + .view-btn {
+  border-left: 1px solid var(--border-mid);
+}
+
+.view-btn:hover {
+  background: var(--card-hover);
+  color: var(--text);
+}
+
+.view-btn.active {
+  background: var(--accent-dim);
+  color: #c084fc;
 }
