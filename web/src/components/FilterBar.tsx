@@ -1,4 +1,3 @@
-import type { Filters, SortKey, ViewMode } from "../App";
 import "./FilterBar.css";
 
 const IconGrid = () => (
@@ -18,47 +17,41 @@ const IconList = () => (
   </svg>
 );
 
+type SortKey = "published_at" | "scheduled_at" | "view_count";
+type ViewMode = "grid" | "list";
+
 interface Props {
-  filters: Filters;
   sort: SortKey;
   view: ViewMode;
+  performer: string;
+  group: string;
+  solo: boolean;
   allPerformers: string[];
   allGroups: string[];
-  onFiltersChange: (f: Filters) => void;
+  total: number;
   onSortChange: (s: SortKey) => void;
   onViewChange: (v: ViewMode) => void;
+  onPerformerChange: (p: string) => void;
+  onGroupChange: (g: string) => void;
+  onSoloChange: (s: boolean) => void;
 }
 
 export function FilterBar({
-  filters,
-  sort,
-  view,
-  allPerformers,
-  allGroups,
-  onFiltersChange,
-  onSortChange,
-  onViewChange,
+  sort, view,
+  performer, group, solo,
+  allPerformers, allGroups, total,
+  onSortChange, onViewChange,
+  onPerformerChange, onGroupChange, onSoloChange,
 }: Props) {
-  const set = (patch: Partial<Filters>) => onFiltersChange({ ...filters, ...patch });
-  const hasFilter =
-    filters.query || filters.performer || filters.soloCollab !== "all" || filters.group;
+  const hasFilter = performer || group || solo;
 
   return (
     <div className="filter-bar">
-      {/* テキスト検索 */}
-      <input
-        type="search"
-        className="filter-search"
-        placeholder="タイトルで検索…"
-        value={filters.query}
-        onChange={(e) => set({ query: e.target.value })}
-      />
-
       {/* ライバー */}
       <select
         className="filter-select"
-        value={filters.performer}
-        onChange={(e) => set({ performer: e.target.value })}
+        value={performer}
+        onChange={(e) => onPerformerChange(e.target.value)}
       >
         <option value="">ライバー: すべて</option>
         {allPerformers.map((p) => (
@@ -66,23 +59,12 @@ export function FilterBar({
         ))}
       </select>
 
-      {/* ソロ/コラボ */}
-      <select
-        className="filter-select"
-        value={filters.soloCollab}
-        onChange={(e) => set({ soloCollab: e.target.value as Filters["soloCollab"] })}
-      >
-        <option value="all">ソロ/コラボ: すべて</option>
-        <option value="solo">ソロのみ</option>
-        <option value="collab">コラボのみ</option>
-      </select>
-
       {/* グループ */}
       {allGroups.length > 0 && (
         <select
           className="filter-select"
-          value={filters.group}
-          onChange={(e) => set({ group: e.target.value })}
+          value={group}
+          onChange={(e) => onGroupChange(e.target.value)}
         >
           <option value="">グループ: すべて</option>
           {allGroups.map((g) => (
@@ -91,31 +73,40 @@ export function FilterBar({
         </select>
       )}
 
+      {/* ソロのみ */}
+      <label className="filter-check">
+        <input
+          type="checkbox"
+          checked={solo}
+          onChange={(e) => onSoloChange(e.target.checked)}
+        />
+        ソロ
+      </label>
+
       {/* ソート */}
       <select
         className="filter-select"
         value={sort}
         onChange={(e) => onSortChange(e.target.value as SortKey)}
       >
-        <option value="newest">新しい順</option>
-        <option value="oldest">古い順</option>
-        <option value="title">タイトル順</option>
+        <option value="published_at">新しい順</option>
+        <option value="view_count">再生数順</option>
+        <option value="scheduled_at">配信日順</option>
       </select>
 
       {/* リセット */}
       {hasFilter && (
         <button
           className="filter-reset"
-          onClick={() =>
-            onFiltersChange({ query: "", performer: "", soloCollab: "all", group: "" })
-          }
+          onClick={() => { onPerformerChange(""); onGroupChange(""); onSoloChange(false); }}
         >
           リセット
         </button>
       )}
 
-      {/* スペーサー */}
       <div className="filter-spacer" />
+
+      <span className="filter-count">{total} 曲</span>
 
       {/* ビュー切り替え */}
       <div className="view-toggle">

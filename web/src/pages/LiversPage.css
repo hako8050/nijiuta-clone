@@ -1,0 +1,125 @@
+.livers-page {
+  padding-bottom: 60px;
+}
+
+/* ── ヘッダー ── */
+.livers-header {
+  padding: 32px 24px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.livers-title {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.livers-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* ── グリッド ── */
+.liver-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── カード ── */
+.liver-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.liver-card:hover {
+  background: var(--card-hover);
+  border-color: #3b1361;
+  transform: translateY(-2px);
+}
+
+/* ── サムネイル ── */
+.liver-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #111;
+}
+
+.liver-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.liver-card:hover .liver-thumb {
+  transform: scale(1.05);
+}
+
+.liver-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text-muted);
+  background: var(--bg-sub);
+}
+
+/* ── 情報 ── */
+.liver-info {
+  padding: 10px 12px 12px;
+}
+
+.liver-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+
+.liver-card:hover .liver-name {
+  color: #c084fc;
+}
+
+.liver-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+}
+
+.liver-views {
+  font-size: 11px;
+  color: #444;
+  margin-top: 1px;
+}
+
+@media (max-width: 480px) {
+  .liver-grid { padding: 12px; gap: 8px; }
+}

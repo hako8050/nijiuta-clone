@@ -23,8 +23,7 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
-    sans-serif;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -35,87 +34,14 @@ body {
   flex-direction: column;
 }
 
-/* ── Header ── */
-.app-header {
-  padding: 0 24px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.header-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 14px 0;
-  display: flex;
-  align-items: center;
-}
-
-.app-header h1 {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  background: linear-gradient(90deg, #c084fc, #818cf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.app-subtitle {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 1px;
-}
-
-/* ── Main ── */
+/* ── メインコンテンツ共通 ── */
 .app-main {
   flex: 1;
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 20px 24px;
 }
 
-.status {
-  text-align: center;
-  padding: 64px 0;
-  color: var(--text-muted);
-}
-
-.status.error {
-  color: #ef4444;
-}
-
-.result-count {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-bottom: 14px;
-  letter-spacing: 0.03em;
-}
-
-/* ── Grid view ── */
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
-}
-
-/* ── List view ── */
-.video-list {
-  max-width: 860px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-/* ── Footer ── */
+/* ── フッター ── */
 .app-footer {
-  padding: 20px 24px;
+  padding: 24px;
   border-top: 1px solid var(--border);
   font-size: 11px;
   color: var(--text-muted);
@@ -125,4 +51,15 @@ body {
 
 .data-updated {
   margin-top: 2px;
+}
+
+/* ── ローディング・エラー共通 ── */
+.status {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--text-muted);
+}
+
+.status.error {
+  color: #ef4444;
 }

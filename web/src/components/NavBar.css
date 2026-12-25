@@ -1,0 +1,75 @@
+.navbar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 52px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+/* ── ロゴ ── */
+.navbar-logo {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  background: linear-gradient(90deg, #c084fc, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  justify-self: start;
+}
+
+/* ── ナビ ── */
+.navbar-nav {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 2px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s;
+  position: relative;
+  top: 0;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link.active {
+  color: var(--text);
+  border-bottom-color: #9333ea;
+}
+
+/* ── 右スペーサー ── */
+.navbar-right {
+  justify-self: end;
+}
+
+/* ── モバイル ── */
+@media (max-width: 480px) {
+  .nav-link {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}

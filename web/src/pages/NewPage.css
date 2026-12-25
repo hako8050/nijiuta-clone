@@ -1,0 +1,25 @@
+.new-page {
+  padding-bottom: 40px;
+}
+
+/* ── グリッド ── */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── リスト ── */
+.video-list {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 24px 0;
+}
+
+@media (max-width: 600px) {
+  .video-grid { padding: 12px; gap: 10px; }
+  .video-list { padding: 12px 12px 0; }
+}
