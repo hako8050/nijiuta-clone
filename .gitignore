@@ -8,11 +8,8 @@ venv/
 # 環境変数（APIキーを含むため絶対にコミットしない）
 .env
 
-# 生成データ（大きくなりうるため除外、公開時は別途対応）
-data/
-
-# 状態ファイル
-data/state.json
+# 収集スクリプトのデバッグログ
+data/missed_detections.txt
 
 # Node
 node_modules/
