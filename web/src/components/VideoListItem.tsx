@@ -1,12 +1,14 @@
 import type { Video } from "../types";
 import "./VideoListItem.css";
 
-function formatDate(iso: string): { month: string; day: string; year: string } {
+const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN",
+                 "JUL","AUG","SEP","OCT","NOV","DEC"] as const;
+
+function formatDate(iso: string) {
   const d = new Date(iso);
   return {
+    month: MONTHS[d.getMonth()],
     year:  d.getFullYear().toString(),
-    month: String(d.getMonth() + 1).padStart(2, "0"),
-    day:   String(d.getDate()).padStart(2, "0"),
   };
 }
 
@@ -19,36 +21,40 @@ export function VideoListItem({ video }: Props) {
     video.status === "scheduled" && video.scheduled_at
       ? video.scheduled_at
       : video.published_at;
-  const { year, month, day } = formatDate(dateSource);
+  const { month, year } = formatDate(dateSource);
   const isScheduled = video.status === "scheduled";
 
   return (
     <article className="list-item">
       <a href={video.url} target="_blank" rel="noopener noreferrer" className="list-link">
-        {/* 日付カラム */}
+
+        {/* 日付 */}
         <div className={`list-date${isScheduled ? " is-scheduled" : ""}`}>
-          <span className="list-date-md">{month}/{day}</span>
-          <span className="list-date-y">{year}</span>
+          <span className="list-date-month">{month}</span>
+          <span className="list-date-year">{year}</span>
         </div>
 
         {/* サムネイル */}
         <div className="list-thumb">
           <img src={video.thumbnail_url} alt={video.title} loading="lazy" />
-          {isScheduled && <span className="list-badge">予定</span>}
+          {isScheduled && <span className="list-badge">COMING</span>}
         </div>
 
         {/* テキスト */}
         <div className="list-body">
           <p className="list-title">{video.title}</p>
-          <p className="list-performers">
-            {video.performers.join("・")}
+          <div className="list-meta">
+            <span className="list-performers">{video.performers.join(" · ")}</span>
             {!video.is_solo && (
               <span className="list-collab">
-                {video.group_name ?? "コラボ"}
+                {video.group_name ?? "COLLAB"}
               </span>
             )}
-          </p>
+          </div>
         </div>
+
+        {/* 外部リンクアイコン */}
+        <div className="list-arrow">↗</div>
       </a>
     </article>
   );
