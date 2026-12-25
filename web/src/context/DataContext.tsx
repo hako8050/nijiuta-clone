@@ -19,7 +19,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [error, setError]           = useState("");
 
   useEffect(() => {
-    fetch("/data/videos_public.json")
+    fetch(`${import.meta.env.BASE_URL}data/videos_public.json`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<VideosData>; })
       .then((d)  => { setVideos(d.videos); setGeneratedAt(d.generated_at); setLoading(false); })
       .catch((e: Error) => { setError(e.message); setLoading(false); });
