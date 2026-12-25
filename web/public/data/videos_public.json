@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-25T00:00:00+00:00",
+  "version": 1,
+  "videos": [
+    {
+      "video_id": "sample001",
+      "title": "【歌ってみた】ヴァンパイア／月ノ美兎",
+      "url": "https://www.youtube.com/watch?v=sample001",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UC5CwaMl1eIgY8h02uZw7u8A",
+      "channel_name": "月ノ美兎 -Mito Ch.-",
+      "performers": [
+        "月ノ美兎"
+      ],
+      "is_solo": true,
+      "group_name": null,
+      "published_at": "2026-12-01T12:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 690000,
+      "view_count_diff": 538000
+    },
+    {
+      "video_id": "sample002",
+      "title": "命に嫌われている。covered by 葛葉",
+      "url": "https://www.youtube.com/watch?v=sample002",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UCeK3FKQGAL1YAWq7wq4-Rxw",
+      "channel_name": "葛葉",
+      "performers": [
+        "葛葉"
+      ],
+      "is_solo": true,
+      "group_name": null,
+      "published_at": "2026-11-20T15:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 307000,
+      "view_count_diff": 303000
+    },
+    {
+      "video_id": "sample003",
+      "title": "【歌ってみた】愛言葉Ⅳ／葛葉×叶",
+      "url": "https://www.youtube.com/watch?v=sample003",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UCeK3FKQGAL1YAWq7wq4-Rxw",
+      "channel_name": "葛葉",
+      "performers": [
+        "叶",
+        "葛葉"
+      ],
+      "is_solo": false,
+      "group_name": null,
+      "published_at": "2026-11-15T13:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 450000,
+      "view_count_diff": 120000
+    },
+    {
+      "video_id": "sample004",
+      "title": "【Cover】King／Ike Eveland",
+      "url": "https://www.youtube.com/watch?v=sample004",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UCqMlbGN_mTeq5JAq0HwV0HQ",
+      "channel_name": "Ike Eveland",
+      "performers": [
+        "Ike Eveland"
+      ],
+      "is_solo": true,
+      "group_name": "NIJISANJI EN",
+      "published_at": "2026-11-10T18:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 120000,
+      "view_count_diff": null
+    },
+    {
+      "video_id": "sample005",
+      "title": "【歌ってみた】夜に駆ける／Luca Kaneshiro × Ike Eveland",
+      "url": "https://www.youtube.com/watch?v=sample005",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UC2hJbgpWG2QbJZTGRfQiqFQ",
+      "channel_name": "Luca Kaneshiro",
+      "performers": [
+        "Ike Eveland",
+        "Luca Kaneshiro"
+      ],
+      "is_solo": false,
+      "group_name": "NIJISANJI EN",
+      "published_at": "2026-11-05T20:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 89000,
+      "view_count_diff": 45000
+    },
+    {
+      "video_id": "sample006",
+      "title": "【歌ってみた】紅蓮華 / 樋口楓",
+      "url": "https://www.youtube.com/watch?v=sample006",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UCvKz3B2gM_O8OPbSqKWPEaw",
+      "channel_name": "樋口楓",
+      "performers": [
+        "樋口楓"
+      ],
+      "is_solo": true,
+      "group_name": null,
+      "published_at": "2026-10-28T14:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 230000,
+      "view_count_diff": -5000
+    },
+    {
+      "video_id": "sample007",
+      "title": "【歌ってみた】ドライフラワー／叶",
+      "url": "https://www.youtube.com/watch?v=sample007",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UCHo-2HiJdlalMzHHtO5WKfA",
+      "channel_name": "叶",
+      "performers": [
+        "叶"
+      ],
+      "is_solo": true,
+      "group_name": null,
+      "published_at": "2026-10-15T11:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 180000,
+      "view_count_diff": 23000
+    },
+    {
+      "video_id": "sample008",
+      "title": "廻廻奇譚 covered by Vox Akuma",
+      "url": "https://www.youtube.com/watch?v=sample008",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UCjLEmnpHoBFNTEfk4-eFFWg",
+      "channel_name": "Vox Akuma",
+      "performers": [
+        "Vox Akuma"
+      ],
+      "is_solo": true,
+      "group_name": "NIJISANJI EN",
+      "published_at": "2026-10-01T16:00:00+00:00",
+      "scheduled_at": null,
+      "status": "published",
+      "view_count": 95000,
+      "view_count_diff": null
+    },
+    {
+      "video_id": "sample009",
+      "title": "【歌ってみた】新宝島 - 2026年公開予定",
+      "url": "https://www.youtube.com/watch?v=sample009",
+      "thumbnail_url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+      "channel_id": "UC5CwaMl1eIgY8h02uZw7u8A",
+      "channel_name": "月ノ美兎 -Mito Ch.-",
+      "performers": [
+        "月ノ美兎"
+      ],
+      "is_solo": true,
+      "group_name": null,
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "scheduled_at": "2027-01-01T12:00:00+00:00",
+      "status": "scheduled",
+      "view_count": 0,
+      "view_count_diff": null
+    }
+  ]
+}
