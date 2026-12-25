@@ -1,0 +1,14 @@
+liver_name,liver_name_en,channel_id,group,status
+# --- にじさんじ JP ---
+# channel_id は fetch_nijisanji_channels.py またはYouTubeで確認してください
+月ノ美兎,Tsukino Mito|Mito,UC5CwaMl1eIgY8h02uZw7u8A,にじさんじ,active
+葛葉,Kuzuha,UCeK3FKQGAL1YAWq7wq4-Rxw,にじさんじ,active
+叶,Kanae,UCHo-2HiJdlalMzHHtO5WKfA,にじさんじ,active
+樋口楓,Higuchi Kaede|Kaede,UCvKz3B2gM_O8OPbSqKWPEaw,にじさんじ,active
+# --- NIJISANJI EN ---
+Luca Kaneshiro,Luca,UC2hJbgpWG2QbJZTGRfQiqFQ,NIJISANJI EN,active
+Ike Eveland,Ike,UCqMlbGN_mTeq5JAq0HwV0HQ,NIJISANJI EN,active
+Vox Akuma,Vox,UCjLEmnpHoBFNTEfk4-eFFWg,NIJISANJI EN,active
+# --- 卒業 ---
+鈴原るる,Suzuhara Lulu|Lulu,UC9vE2D1kU7GDPs25N2NaYXg,にじさんじ,graduated
+Mysta Rias,Mysta,UCAqYbCrZ0JwV2FBQ7MB7mNw,NIJISANJI EN,graduated

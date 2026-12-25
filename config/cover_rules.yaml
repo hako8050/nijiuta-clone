@@ -1,0 +1,71 @@
+# ============================================================
+# 歌ってみた 判定ルール設定
+# ============================================================
+
+common:
+  # --- キーワード（タイトルに含まれれば歌ってみたとみなす） ---
+  keywords:
+    - "歌ってみた"
+    - "うたってみた"
+    - "歌ってみました"
+    - "歌わせてもらいました"
+    - "歌わせていただきました"
+    - Cover
+    - cover
+    - "covered by"
+    - "Covered by"
+
+  # --- 書き出しパターン（タイトルの先頭に一致） ---
+  prefix_patterns:
+    - "【歌ってみた】"
+    - "【cover】"
+    - "【Cover】"
+    - "【COVER】"
+    - "【歌ってみました】"
+    - "【歌唱】"
+    - "[cover]"
+    - "[Cover]"
+
+  # --- 除外パターン（タイトルに含まれれば除外） ---
+  # 歌枠・ショート・切り抜き・メンバー限定は対象外
+  exclude_patterns:
+    - "#Shorts"
+    - "#shorts"
+    - "#short"
+    - 切り抜き
+    - 歌枠
+    - 歌配信
+    - ライブ歌枠
+    - "singing stream"
+    - "Singing Stream"
+    - "members only"
+    - "Members Only"
+    - "メンバー限定"
+    - "member限定"
+    - 歌練習
+
+  # --- 区切り記号（弱いシグナル: 判定漏れ候補として記録） ---
+  # 「曲名 ／ ライバー名」形式などに現れる
+  delimiters:
+    - "／"
+    - " / "
+    - "×"
+    - " × "
+    - "covered by"
+    - "Covered by"
+    - "歌："
+    - "歌:"
+    - "歌 "
+
+# --- ライバー別追加ルール ---
+# channel_id をキーに設定する
+# 例:
+# per_liver:
+#   UCxxxxxxxxxxxxxxxx:
+#     extra_keywords:
+#       - "SING"
+#     extra_prefix_patterns:
+#       - "【歌唱動画】"
+#     extra_exclude_patterns:
+#       - "切り抜き"
+per_liver: {}

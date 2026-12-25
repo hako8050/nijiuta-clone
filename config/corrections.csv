@@ -1,0 +1,5 @@
+video_id,action,notes
+# action: include（強制含める） / exclude（強制除外）
+# 例:
+# dQw4w9WgXcQ,exclude,歌ってみたではない
+# xxxxxxxxxxx,include,ルールに引っかからなかったが歌ってみた
