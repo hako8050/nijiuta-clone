@@ -1,6 +1,8 @@
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import { DataProvider, useData } from "./context/DataContext";
+import { PlayerProvider, usePlayer } from "./context/PlayerContext";
 import { NavBar } from "./components/NavBar";
+import { PlayerBar } from "./components/PlayerBar";
 import { NewPage } from "./pages/NewPage";
 import { WeeklyPage } from "./pages/WeeklyPage";
 import { LiversPage } from "./pages/LiversPage";
@@ -18,23 +20,33 @@ function Footer() {
   );
 }
 
+function AppShell() {
+  const { currentVideo } = usePlayer();
+  return (
+    <div className={`app${currentVideo ? " player-open" : ""}`}>
+      <NavBar />
+      <main className="app-main">
+        <Routes>
+          <Route path="/"        element={<Navigate to="/new" replace />} />
+          <Route path="/new"     element={<NewPage />} />
+          <Route path="/weekly"  element={<WeeklyPage />} />
+          <Route path="/livers"  element={<LiversPage />} />
+        </Routes>
+      </main>
+      <Footer />
+      <PlayerBar />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <DataProvider>
-      <HashRouter>
-        <div className="app">
-          <NavBar />
-          <main className="app-main">
-            <Routes>
-              <Route path="/"        element={<Navigate to="/new" replace />} />
-              <Route path="/new"     element={<NewPage />} />
-              <Route path="/weekly"  element={<WeeklyPage />} />
-              <Route path="/livers"  element={<LiversPage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </HashRouter>
+      <PlayerProvider>
+        <HashRouter>
+          <AppShell />
+        </HashRouter>
+      </PlayerProvider>
     </DataProvider>
   );
 }

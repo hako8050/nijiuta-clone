@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useData } from "../context/DataContext";
+import { usePlayer } from "../context/PlayerContext";
 import { FilterBar } from "../components/FilterBar";
 import { VideoCard } from "../components/VideoCard";
 import { VideoListItem } from "../components/VideoListItem";
@@ -26,6 +27,7 @@ function sortVideos(videos: Video[], sort: SortKey): Video[] {
 
 export function NewPage() {
   const { videos, loading, error } = useData();
+  const { play } = usePlayer();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [sort, setSort]   = useState<SortKey>("published_at");
@@ -77,11 +79,15 @@ export function NewPage() {
 
       {view === "grid" ? (
         <div className="video-grid">
-          {sorted.map((v) => <VideoCard key={v.video_id} video={v} />)}
+          {sorted.map((v) => (
+            <VideoCard key={v.video_id} video={v} onPlay={() => play(v, sorted)} />
+          ))}
         </div>
       ) : (
         <div className="video-list">
-          {sorted.map((v) => <VideoListItem key={v.video_id} video={v} />)}
+          {sorted.map((v) => (
+            <VideoListItem key={v.video_id} video={v} onPlay={() => play(v, sorted)} />
+          ))}
         </div>
       )}
     </div>

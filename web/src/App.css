@@ -39,6 +39,10 @@ body {
   flex: 1;
 }
 
+/* プレーヤー表示中は底辺を空ける */
+.app.player-open .app-main { padding-bottom: 68px; }
+.app.player-open .app-footer { margin-bottom: 68px; }
+
 /* ── フッター ── */
 .app-footer {
   padding: 24px;

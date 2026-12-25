@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useData } from "../context/DataContext";
+import { usePlayer } from "../context/PlayerContext";
 import { formatViews, formatDiff } from "../utils";
 import { mondayOf, shiftWeek, weekLabel, isInWeek } from "../utils/week";
 import "./WeeklyPage.css";
@@ -14,6 +15,7 @@ function ordinal(n: number): [string, string] {
 
 export function WeeklyPage() {
   const { videos, loading, error } = useData();
+  const { play } = usePlayer();
   const [weekOffset, setWeekOffset] = useState(0);
 
   const thisMonday = useMemo(() => mondayOf(new Date()), []);
@@ -66,12 +68,10 @@ export function WeeklyPage() {
             const date = new Date(v.published_at);
             const dateStr = `${MONTHS[date.getMonth()]} ${String(date.getDate()).padStart(2,"0")}`;
             return (
-              <a
+              <div
                 key={v.video_id}
-                href={v.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className={`rank-item rank-${i < 3 ? i + 1 : "rest"}`}
+                onClick={() => play(v, weekly)}
               >
                 {/* 順位 */}
                 <div className="rank-num">
@@ -105,8 +105,15 @@ export function WeeklyPage() {
                   </div>
                 </div>
 
-                <span className="rank-arrow">↗</span>
-              </a>
+                <a
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rank-arrow"
+                  onClick={(e) => e.stopPropagation()}
+                  title="YouTubeで開く"
+                >↗</a>
+              </div>
             );
           })}
         </div>
